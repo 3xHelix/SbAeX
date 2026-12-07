@@ -23,9 +23,9 @@ Until it is in your kernel: a kernel without the backport (7.2.x, 7.3.4, 7.3.5) 
 
 Adds `DSD_U32_LE` at 88200/176400/352800 Hz (DSD64/128/256; front panel DSD64/128) to the 32-bit
 altsetting of the front and rear outputs, and sends the card's DSD/PCM mode request when a
-stream is set up, and PCM mode again when it closes. Tested on the rear: `aplay -f DSD_U32_LE`
+stream is set up, and PCM mode again when it closes. Tested on the rear through an analog loop: `aplay -f DSD_U32_LE`
 plays clean DSD64/128/256, wrong DSD rates are refused, and PCM right after DSD is normal.
-Front panel untested. Players that support ALSA native DSD (e.g. mpd) can then use it on `hw:AEX,1` (only `aplay` tested so far).
+Front panel: DSD64/128 checked by ear on headphones. Players that support ALSA native DSD (e.g. mpd) can then use it on `hw:AEX,1` (only `aplay` tested so far).
 Without it: `aex-ctl dsd-mode` + a player that writes raw DSD as 32-bit words (see `docs/HARDWARE.md`).
 
 ## Building a patched snd-usb-audio for your running kernel

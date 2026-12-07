@@ -39,7 +39,7 @@ plug-in and resume.
 | Rear volume, Line-Out mode | `rear-volume` | **capture-confirmed** (c21): FU30 = dB x 256 over the whole sweep |
 | Save / restore (path bytes, filter, DSD intent) | `save`, `restore` | restore ends exactly like Windows' resume (c14), with the right bytes |
 | DSD mode `pcm` (rear, front, coax) | `dsd-mode` | **capture-confirmed** bytes (c05 `ff 00 ff ff`, c04 `00 ff ff ff`, c18/c24 `ff ff 00 ff`) |
-| DSD mode `dsd64/128/256` | `dsd-mode` | **card-tested on the rear** 2026-12-07 (clean 1 kHz DSD tone through the loop at all three); front panel untested |
+| DSD mode `dsd64/128/256` | `dsd-mode` | **card-tested on the rear** 2026-12-07 (clean 1 kHz DSD tone through the loop at all three); front panel DSD64/128 by ear on headphones (with the kernel patch) |
 | Status (filter, DAC mute, path bytes) | `status` | read-only; the read requests are the ones Windows uses |
 
 ### Details
@@ -198,7 +198,7 @@ The tests check:
 - FU 0x1c: Windows writes per-channel mutes, but the descriptor declares a master mute only.
 - Mic jack in line mode with input 3 on S/PDIF (`00 01`): where does the jack's signal go? No analog input endpoint shows in Windows.
 - On resume Windows also writes ESS registers 0x4a/0x4b (value 03, read before sleep). Their meaning is unknown, they are not in the allow-list, and `restore` doesn't send them.
-- Native DSD: **works on the rear** (DSD64/128/256, `dsd-mode` + 32-bit words on altset 3 as `DSD_U32_LE`); players need a kernel quirk that offers the DSD format (in progress). Does FU30 volume apply in DSD mode? Front panel untested.
+- Native DSD: **works** (rear measured, front by ear) (DSD64/128/256, `dsd-mode` + 32-bit words on altset 3 as `DSD_U32_LE`); with the kernel patch in `kernel/`, players get the DSD format directly (tested with `aplay`; front panel DSD64/128 by ear). Does FU30 volume apply in DSD mode?
 - Front-panel jacks: Nexus has no settings for them (detection only).
 - DoP: **not decoded** (by ear: hiss with faint music); don't use DoP.
 - Firmware version: Nexus shows 1.00.06.0004 but sends no request for it; no known read.

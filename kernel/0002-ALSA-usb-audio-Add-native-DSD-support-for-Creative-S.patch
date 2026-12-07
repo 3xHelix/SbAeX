@@ -31,8 +31,10 @@ noise); a DSD rate the card can't take is refused; S32_LE PCM on the
 same altsetting, and PCM right after a DSD stream, play at the normal
 level.  DSD_U32_LE (oldest DSD byte in the most significant byte of each
 little-endian word) is the right byte order: with the bytes the other
-way round the tone to noise drops from 52 dB to 12 dB.  The front panel
-output is untested.
+way round the tone to noise drops from 52 dB to 12 dB.  On the front
+panel output, DSD64 and DSD128 send modes 1 and 2 and PCM again on
+close, and a DSD tone sounds as clean as the PCM one on headphones (by
+ear only; there is no loopback for that jack).
 
 The mode request was seen in the Windows driver's USB traffic; the DSD
 mode values were confirmed on the card.  The code and this message were
