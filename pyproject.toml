@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aex-ctl"
+version = "0.2.0"
+description = "Card-side controls for the Creative Sound Blaster AE-X (USB 041e:32b6) on Linux"
+requires-python = ">=3.9"
+dependencies = ["pyusb>=1.2"]
+authors = [{ name = "3xHelix" }]
+
+[project.scripts]
+aex-ctl = "aexctl.cli:main"
+
+[tool.setuptools]
+packages = ["aexctl"]

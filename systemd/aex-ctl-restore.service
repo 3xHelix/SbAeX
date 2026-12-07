@@ -1,0 +1,8 @@
+[Unit]
+Description=Restore the Sound Blaster AE-X card settings (aex-ctl)
+Documentation=man:aex-ctl(1)
+# started by udev (70-aex.rules) when the card appears, and by the system-sleep hook after resume
+
+[Service]
+Type=oneshot
+ExecStart=@BINDIR@/aex-ctl restore --if-saved

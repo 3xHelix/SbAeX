@@ -1,0 +1,2 @@
+# Creative Sound Blaster AE-X: use the AE-X profile set (rear = main output).
+SUBSYSTEM=="sound", ACTION=="add|change", KERNEL=="card*", ATTRS{idVendor}=="041e", ATTRS{idProduct}=="32b6", ENV{ACP_PROFILE_SET}="creative-aex.conf"

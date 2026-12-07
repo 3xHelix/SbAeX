@@ -1,0 +1,8 @@
+# Creative Sound Blaster AE-X (USB 041e:32b6).
+# 1. Let the logged-in seat user send the card's EP0 control requests (aex-ctl) without
+#    root. Audio itself stays with snd-usb-audio; this only grants access to the USB node.
+# 2. When the card appears (boot, plug-in), put the settings saved with 'sudo aex-ctl save'
+#    back: the card powers up with path 00 00 00 (rear Line-Out, input = S/PDIF In, mic
+#    level). aex-ctl-restore.service does nothing until something was saved.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="041e", ATTR{idProduct}=="32b6", TAG+="uaccess"
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="041e", ATTR{idProduct}=="32b6", TAG+="systemd", ENV{SYSTEMD_WANTS}+="aex-ctl-restore.service"

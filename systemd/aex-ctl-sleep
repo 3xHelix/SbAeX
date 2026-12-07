@@ -1,0 +1,12 @@
+#!/bin/sh
+# systemd system-sleep hook: the AE-X forgets its path (rear jack mode, input source,
+# mic jack mode) over suspend; S3 resets the USB device but doesn't re-add it, so the
+# udev rule doesn't fire. Re-apply the saved settings after every resume.
+case "$1" in
+post)
+	sleep 2
+	@BINDIR@/aex-ctl restore --if-saved >/dev/null 2>&1 ||
+		logger -t aex-ctl "restore after resume failed (run: sudo aex-ctl restore)"
+	;;
+esac
+exit 0
