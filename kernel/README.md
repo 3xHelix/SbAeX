@@ -25,7 +25,17 @@ Adds `DSD_U32_LE` at 88200/176400/352800 Hz (DSD64/128/256; front panel DSD64/12
 altsetting of the front and rear outputs, and sends the card's DSD/PCM mode request when a
 stream is set up, and PCM mode again when it closes. Tested on the rear through an analog loop: `aplay -f DSD_U32_LE`
 plays clean DSD64/128/256, wrong DSD rates are refused, and PCM right after DSD is normal.
-Front panel: DSD64/128 checked by ear on headphones. Players that support ALSA native DSD (e.g. mpd) can then use it on `hw:AEX,1` (only `aplay` tested so far).
+Front panel: DSD64/128 checked by ear on headphones. Players then use native DSD directly. Tested with **mpd 0.25**: with `dop "no"` on `hw:AEX,1`
+it picks `DSD_U32_LE` by itself and plays DSD64/DSD128 `.dsf` files clean:
+
+```
+audio_output {
+    type   "alsa"
+    name   "AE-X rear"
+    device "hw:AEX,1"      # front panel: hw:AEX,0 (DSD64/128)
+    dop    "no"
+}
+```
 Without it: `aex-ctl dsd-mode` + a player that writes raw DSD as 32-bit words (see `docs/HARDWARE.md`).
 
 ## Building a patched snd-usb-audio for your running kernel

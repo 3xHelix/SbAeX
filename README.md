@@ -23,7 +23,7 @@ Tested on a real AE-X. Not affiliated with Creative.
 | Plug detection on all four 3.5 mm jacks | ✅ |
 | DAC filters, jack modes, input select | ✅ with `aex-ctl` |
 | Settings kept over boot, re-plug and sleep | ✅ with `install.sh` |
-| Native DSD64 / 128 / 256 | ✅ with the [DSD kernel patch](kernel/README.md), or by hand with `aex-ctl` |
+| Native DSD64 / 128 / 256 | ✅ with the [DSD kernel patch](kernel/README.md) (e.g. mpd with `dop "no"`), or by hand with `aex-ctl` |
 | DoP | ❌ the card doesn't decode it. Use native DSD, or let your player convert DSD to PCM |
 | Acoustic Engine, Scout Mode, CrystalVoice, EQ | Windows software effects. The card never did these itself |
 

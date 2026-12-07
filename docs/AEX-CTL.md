@@ -198,7 +198,7 @@ The tests check:
 - FU 0x1c: Windows writes per-channel mutes, but the descriptor declares a master mute only.
 - Mic jack in line mode with input 3 on S/PDIF (`00 01`): where does the jack's signal go? No analog input endpoint shows in Windows.
 - On resume Windows also writes ESS registers 0x4a/0x4b (value 03, read before sleep). Their meaning is unknown, they are not in the allow-list, and `restore` doesn't send them.
-- Native DSD: **works** (rear measured, front by ear) (DSD64/128/256, `dsd-mode` + 32-bit words on altset 3 as `DSD_U32_LE`); with the kernel patch in `kernel/`, players get the DSD format directly (tested with `aplay`; front panel DSD64/128 by ear). Does FU30 volume apply in DSD mode?
+- Native DSD: **works** (rear measured, front by ear) (DSD64/128/256, `dsd-mode` + 32-bit words on altset 3 as `DSD_U32_LE`); with the kernel patch in `kernel/`, players get the DSD format directly (tested with `aplay` and mpd 0.25; front panel DSD64/128 by ear). Does FU30 volume apply in DSD mode?
 - Front-panel jacks: Nexus has no settings for them (detection only).
 - DoP: **not decoded** (by ear: hiss with faint music); don't use DoP.
 - Firmware version: Nexus shows 1.00.06.0004 but sends no request for it; no known read.
