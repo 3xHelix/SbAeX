@@ -14,6 +14,7 @@
 #   /etc/udev/rules.d/89-aex-pipewire.rules     use that profile set for the AE-X
 #   /etc/udev/rules.d/70-aex.rules              aex-ctl without root + restore at plug-in/boot
 #   /etc/wireplumber/wireplumber.conf.d/51-aex-priority.conf   rear > front panel > S/PDIF
+#     (WirePlumber 0.4: /etc/wireplumber/main.lua.d/51-aex-priority.lua)
 #   /etc/systemd/system/aex-ctl-restore.service
 #   /usr/lib/systemd/system-sleep/aex-ctl       restore after resume (the card forgets over S3)
 #   /var/lib/aex-ctl/                           'sudo aex-ctl save' keeps the settings here
@@ -112,7 +113,12 @@ for p in rear front spdif; do
 done
 put 644 "$SRC/udev/89-aex-pipewire.rules" /etc/udev/rules.d/89-aex-pipewire.rules
 put 644 "$SRC/udev/70-aex.rules" /etc/udev/rules.d/70-aex.rules
-put 644 "$SRC/wireplumber/51-aex-priority.conf" /etc/wireplumber/wireplumber.conf.d/51-aex-priority.conf
+# WirePlumber 0.5+ reads wireplumber.conf.d/*.conf; 0.4 (Debian 12, Ubuntu 24.04) reads main.lua.d/*.lua
+WPVER=$(wireplumber --version 2>/dev/null | sed -n 's/.*libwireplumber \([0-9][0-9.]*\).*/\1/p' | head -1)
+case "$WPVER" in
+0.4*) put 644 "$SRC/wireplumber/51-aex-priority.lua" /etc/wireplumber/main.lua.d/51-aex-priority.lua ;;
+*) put 644 "$SRC/wireplumber/51-aex-priority.conf" /etc/wireplumber/wireplumber.conf.d/51-aex-priority.conf ;;
+esac
 put 644 "$SRC/systemd/aex-ctl-restore.service" /etc/systemd/system/aex-ctl-restore.service sub
 put 755 "$SRC/systemd/aex-ctl-sleep" /usr/lib/systemd/system-sleep/aex-ctl sub
 

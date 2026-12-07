@@ -135,7 +135,7 @@ What `install.sh` puts where:
 | `/usr/local/bin/aex-ctl`, `/usr/local/lib/aex-ctl/` | the tool |
 | `/usr/share/alsa-card-profile/mixer/profile-sets/creative-aex.conf` + `paths/creative-aex-{rear,front,spdif}.conf` | PipeWire outputs **Rear (RCA / 3.5 mm)** (`hw:AEX,1`, hardware volume/mute), **Front Panel Headphones** (`hw:AEX,0`, jack-sensed), **S/PDIF Out** (`hw:AEX,2`); inputs **Line-In / S/PDIF In**, **Rear Mic**, **Front Panel Mic** |
 | `/etc/udev/rules.d/89-aex-pipewire.rules` | use that profile set for the AE-X |
-| `/etc/wireplumber/wireplumber.conf.d/51-aex-priority.conf` | rear is the preferred output |
+| `/etc/wireplumber/wireplumber.conf.d/51-aex-priority.conf` (WirePlumber 0.4: `/etc/wireplumber/main.lua.d/51-aex-priority.lua`) | rear is the preferred output |
 | `/etc/udev/rules.d/70-aex.rules` | `aex-ctl` without root for the desktop user; starts the restore when the card appears |
 | `/etc/systemd/system/aex-ctl-restore.service` | `aex-ctl restore --if-saved` |
 | `/usr/lib/systemd/system-sleep/aex-ctl` | the same after every resume (S3 resets the card but doesn't re-add it) |
