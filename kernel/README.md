@@ -19,7 +19,7 @@ Accepted by the ALSA maintainer (December 2026), so it will reach mainline and, 
 kernels. Until it is in your kernel: a kernel without the backport (7.2.x, 7.3.4, 7.3.5) has the
 controls, or build the patch yourself (below).
 
-## 0002: native DSD for players (not sent yet)
+## 0002: native DSD for players (sent upstream 2026-12-09)
 
 "ALSA: usb-audio: Add native DSD support for Creative Sound Blaster AE-X"
 
