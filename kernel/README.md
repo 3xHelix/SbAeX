@@ -3,7 +3,7 @@
 Both are against the sound tree's `for-next` (late 2026) and were tested on a real AE-X.
 They are independent of each other; 0002 also applies on top of 0001.
 
-## 0001: volume and mute are back (sent upstream 2026-12-07)
+## 0001: volume and mute are back (accepted upstream)
 
 "ALSA: usb-audio: Skip controls of UAC2/3 mixer units with short bitmap"
 
@@ -15,7 +15,9 @@ controls" instead of an error. Tested: the 7.3.6 driver reproduces the bug on th
 patch every control is back, plus the mic-monitor controls, and volume steps and mute measure
 right through an analog loop.
 
-Until it is in your kernel: a kernel without the backport (7.2.x, 7.3.4, 7.3.5) has the controls.
+Accepted by the ALSA maintainer (December 2026), so it will reach mainline and, from there, the stable
+kernels. Until it is in your kernel: a kernel without the backport (7.2.x, 7.3.4, 7.3.5) has the
+controls, or build the patch yourself (below).
 
 ## 0002: native DSD for players (not sent yet)
 
